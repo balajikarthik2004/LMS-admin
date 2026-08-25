@@ -1,76 +1,157 @@
-import React from 'react';
-import { 
-  LayoutDashboard, 
-  BookOpen, 
-  Users, 
-  UserSquare2, 
-  BarChart3, 
-  Settings, 
-  Plus, 
-  HelpCircle, 
-  LogOut 
-} from 'lucide-react';
+import { LogOut, PanelLeftClose, Plus, X } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
-import clsx from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { cn } from '../../lib/utils';
+import { Logo } from './Logo';
+import { navSections } from './navigation';
 
-export function Sidebar() {
-  const navItems = [
-    { icon: LayoutDashboard, label: 'Dashboard', path: '/' },
-    { icon: BookOpen, label: 'Courses', path: '/courses' },
-    { icon: Users, label: 'Students', path: '/students' },
-    { icon: UserSquare2, label: 'Instructors', path: '/instructors' },
-    { icon: BarChart3, label: 'Reports', path: '/reports' },
-    { icon: Settings, label: 'Settings', path: '/settings' },
-  ];
+interface SidebarProps {
+  collapsed: boolean;
+  onToggleCollapsed: () => void;
+  mobileOpen: boolean;
+  onCloseMobile: () => void;
+  onCreateCourse: () => void;
+}
 
-  const bottomItems = [
-    { icon: HelpCircle, label: 'Help Center', path: '/help' },
-    { icon: LogOut, label: 'Sign Out', path: '/logout' },
-  ];
-
+export function Sidebar({
+  collapsed,
+  onToggleCollapsed,
+  mobileOpen,
+  onCloseMobile,
+  onCreateCourse,
+}: SidebarProps) {
   return (
-    <nav className="hidden md:flex flex-col h-screen w-[280px] fixed left-0 top-0 border-r border-secondary-container bg-surface-container-low">
-      <div className="p-lg border-b border-secondary-container flex items-center gap-md h-16">
-        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqdmXHcCvAhMk1F4OymtP1TzO6HD-5smQ9kRu-8Qws82R3yfIHhct4cuR2Z8Bstnoy7vLMQcjw2oYEesPj_BdlWtHBDNbXzcBpe8GH5LFG_ET-lgLXpndQlO4xdNFzlYb72dO3inzUCPZmr7gjrSGmNUg88P2xo6Wv1WAcvlzzK0BcqTz29KPvT3iC9QkK-YMvM1eSN7Cnwv7nO732QyxeqF71ET8lqdYq0m6scx8EXhApVUM3Jloih3GslaJU18FWaQ" alt="TeqCertify Logo" className="h-8 w-auto object-contain" />
-      </div>
-      <div className="flex-1 overflow-y-auto py-md px-md space-y-xs">
-        {navItems.map((item) => (
-          <NavLink
-            key={item.label}
-            to={item.path}
-            className={({ isActive }) =>
-              twMerge(
-                clsx(
-                  "flex items-center gap-md px-lg py-md rounded-lg font-medium transition-all duration-200 ease-in-out",
-                  isActive
-                    ? "bg-secondary-container text-on-secondary-container"
-                    : "text-secondary hover:bg-surface-container-high"
-                )
-              )
-            }
+    <>
+      {mobileOpen ? (
+        <button
+          type="button"
+          aria-label="Close navigation"
+          onClick={onCloseMobile}
+          className="fixed inset-0 z-40 animate-fade-in bg-inverse-surface/35 backdrop-blur-[2px] md:hidden"
+        />
+      ) : null}
+
+      <nav
+        aria-label="Primary"
+        className={cn(
+          'fixed left-0 top-0 z-50 flex h-screen w-[264px] flex-col border-r border-hairline bg-surface-container-low',
+          'transition-[width,transform] duration-200 ease-out',
+          collapsed ? 'md:w-[76px]' : 'md:w-[264px]',
+          mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0',
+        )}
+      >
+        <div className="flex h-16 items-center justify-between gap-sm border-b border-hairline px-lg">
+          <Logo markOnly={collapsed} />
+          <button
+            type="button"
+            onClick={onCloseMobile}
+            aria-label="Close navigation"
+            className="rounded-lg p-1.5 text-secondary hover:bg-surface-container-high md:hidden"
           >
-            <item.icon className="w-5 h-5" />
-            <span className="font-body-sm text-body-sm">{item.label}</span>
-          </NavLink>
-        ))}
-      </div>
-      <div className="p-md border-t border-secondary-container space-y-xs">
-        <button className="w-full bg-primary-container text-on-primary py-md px-lg rounded-lg font-body-sm text-body-sm font-medium hover:bg-primary transition-colors flex items-center justify-center gap-sm">
-          <Plus className="w-5 h-5" />
-          Create New Course
-        </button>
-        {bottomItems.map((item) => (
-          <NavLink
-            key={item.label}
-            to={item.path}
-            className="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors transition-all duration-200 ease-in-out rounded-lg"
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto overflow-x-hidden px-md py-lg">
+          {navSections.map((section) => (
+            <div key={section.title} className="mb-lg last:mb-0">
+              {collapsed ? (
+                <div className="mx-auto mb-sm h-px w-6 bg-hairline" />
+              ) : (
+                <p className="mb-xs px-md font-label-caps text-[10px] uppercase tracking-[0.12em] text-secondary">
+                  {section.title}
+                </p>
+              )}
+              <ul className="space-y-0.5">
+                {section.items.map((item) => (
+                  <li key={item.path}>
+                    <NavLink
+                      to={item.path}
+                      end={item.path === '/'}
+                      onClick={onCloseMobile}
+                      title={collapsed ? item.label : undefined}
+                      className={({ isActive }) =>
+                        cn(
+                          'group relative flex items-center gap-md rounded-lg px-md py-2.5 text-body-sm font-medium transition-colors duration-150',
+                          collapsed && 'justify-center px-0',
+                          isActive
+                            ? 'bg-surface-container-lowest text-on-surface shadow-card'
+                            : 'text-secondary hover:bg-surface-container-high hover:text-on-surface',
+                        )
+                      }
+                    >
+                      {({ isActive }) => (
+                        <>
+                          <span
+                            className={cn(
+                              'absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-primary-container transition-opacity',
+                              isActive ? 'opacity-100' : 'opacity-0',
+                            )}
+                          />
+                          <item.icon
+                            className={cn(
+                              'h-[18px] w-[18px] shrink-0 transition-colors',
+                              isActive
+                                ? 'text-primary-container'
+                                : 'text-secondary group-hover:text-on-surface',
+                            )}
+                          />
+                          {collapsed ? null : (
+                            <>
+                              <span className="flex-1 truncate">{item.label}</span>
+                              {item.badge ? (
+                                <span className="tnum rounded-full bg-primary-fixed px-1.5 py-0.5 text-[11px] font-semibold text-on-primary-fixed-variant">
+                                  {item.badge}
+                                </span>
+                              ) : null}
+                            </>
+                          )}
+                        </>
+                      )}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="space-y-sm border-t border-hairline p-md">
+          <button
+            type="button"
+            onClick={onCreateCourse}
+            className="flex w-full items-center justify-center gap-sm rounded-lg bg-primary-container py-2.5 text-body-sm font-medium text-white shadow-card transition-all hover:bg-primary-hover hover:shadow-card-hover"
+            title={collapsed ? 'Create course' : undefined}
           >
-            <item.icon className="w-5 h-5" />
-            <span className="font-body-sm text-body-sm">{item.label}</span>
-          </NavLink>
-        ))}
-      </div>
-    </nav>
+            <Plus className="h-[18px] w-[18px]" />
+            {collapsed ? null : 'Create course'}
+          </button>
+
+          <div className={cn('flex items-center gap-xs', collapsed && 'flex-col')}>
+            <button
+              type="button"
+              onClick={onToggleCollapsed}
+              className="hidden flex-1 items-center justify-center gap-sm rounded-lg px-md py-2 text-[13px] text-secondary transition-colors hover:bg-surface-container-high hover:text-on-surface md:flex"
+              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            >
+              <PanelLeftClose
+                className={cn('h-4 w-4 transition-transform', collapsed && 'rotate-180')}
+              />
+              {collapsed ? null : 'Collapse'}
+            </button>
+            <button
+              type="button"
+              className={cn(
+                'flex items-center justify-center gap-sm rounded-lg px-md py-2 text-[13px] text-secondary transition-colors hover:bg-error-container hover:text-on-error-container',
+                collapsed ? 'w-full' : 'flex-1',
+              )}
+              aria-label="Sign out"
+            >
+              <LogOut className="h-4 w-4" />
+              {collapsed ? null : 'Sign out'}
+            </button>
+          </div>
+        </div>
+      </nav>
+    </>
   );
 }
