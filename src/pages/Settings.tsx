@@ -509,6 +509,6 @@ export function Settings() {
 }
 
 const billingContacts = [
-  { name: 'Balaji Krishnan', email: 'balaji.krishnan@gwcdata.ai', role: 'Primary' },
+  { name: 'Kaviya', email: 'kaviya.priya@gwcdata.ai', role: 'Primary' },
   { name: 'Accounts Payable', email: 'ap@teqcertify.io', role: 'Copy' },
 ];

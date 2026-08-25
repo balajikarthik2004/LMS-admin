@@ -193,10 +193,10 @@ function AccountMenu() {
             open && 'bg-surface-container-high',
           )}
         >
-          <Avatar name="Balaji Krishnan" size="sm" />
+          <Avatar name="kaviya" size="sm" />
           <span className="hidden text-left lg:block">
             <span className="block text-[13px] font-medium leading-4 text-on-surface">
-              Balaji Krishnan
+              Kaviya
             </span>
             <span className="block text-[11px] leading-4 text-secondary">Platform admin</span>
           </span>
@@ -207,10 +207,10 @@ function AccountMenu() {
       {(close) => (
         <div>
           <div className="flex items-center gap-md px-md py-2">
-            <Avatar name="Balaji Krishnan" size="md" />
+            <Avatar name="Kaviya" size="md" />
             <div className="min-w-0">
-              <p className="truncate text-body-sm font-medium text-on-surface">Balaji Krishnan</p>
-              <p className="truncate text-[12px] text-secondary">balaji.krishnan@gwcdata.ai</p>
+              <p className="truncate text-body-sm font-medium text-on-surface">Kaviya</p>
+              <p className="truncate text-[12px] text-secondary">kaviya@gwcdata.ai</p>
             </div>
           </div>
           <MenuDivider />

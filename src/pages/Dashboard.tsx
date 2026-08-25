@@ -74,7 +74,7 @@ export function Dashboard() {
           month: 'long',
           year: 'numeric',
         })}
-        title="Good morning, Balaji"
+        title="Good morning,Kaviya"
         description="Enrolments are up 4.2% month on month and completion has crossed 78%. Twelve courses are still waiting on editorial review."
         actions={
           <>
