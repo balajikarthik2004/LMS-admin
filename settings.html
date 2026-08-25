@@ -1,0 +1,374 @@
+<!DOCTYPE html><html class="h-full" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>LMS Admin - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#e7e2da",
+                        "secondary": "#615e58",
+                        "primary-fixed": "#ffdbd0",
+                        "on-primary-fixed": "#390b00",
+                        "surface-bright": "#fdf8f6",
+                        "background": "#fdf8f6",
+                        "surface-container-low": "#f7f3f0",
+                        "primary-container": "#d97757",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#e7e2da",
+                        "surface-container-high": "#ece7e5",
+                        "inverse-surface": "#31302f",
+                        "secondary-fixed-dim": "#cbc6bf",
+                        "on-secondary-fixed": "#1d1b17",
+                        "on-tertiary-container": "#103115",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary": "#446645",
+                        "tertiary-container": "#779b76",
+                        "surface-dim": "#ddd9d7",
+                        "surface-container": "#f1edeb",
+                        "on-surface-variant": "#55433d",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#c6edc3",
+                        "on-secondary-fixed-variant": "#494641",
+                        "on-secondary-container": "#67645e",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e6e2df",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#aad0a8",
+                        "outline-variant": "#dbc1b9",
+                        "on-primary-fixed-variant": "#7a2f15",
+                        "primary-fixed-dim": "#ffb59e",
+                        "inverse-primary": "#ffb59e",
+                        "on-background": "#1c1b1a",
+                        "primary": "#99462a",
+                        "surface-variant": "#e6e2df",
+                        "on-tertiary-fixed": "#012107",
+                        "surface": "#fdf8f6",
+                        "on-primary-container": "#541400",
+                        "inverse-on-surface": "#f4f0ee",
+                        "surface-tint": "#99462a",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#2d4e2f",
+                        "outline": "#88726c",
+                        "on-surface": "#1c1b1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xxl": "32px",
+                        "gutter": "16px",
+                        "md": "12px",
+                        "xl": "24px",
+                        "container-margin": "24px",
+                        "lg": "16px",
+                        "xs": "4px",
+                        "huge": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "code": ["JetBrains Mono", "monospace"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "display-sm": ["Inter", "sans-serif"],
+                        "label-caps": ["Inter", "sans-serif"],
+                        "headline-sm": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                        "code": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-sm": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "21px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background-color: theme('colors.surface-variant'); border-radius: 10px; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden antialiased text-on-background bg-background">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen w-[280px] bg-surface-container-low border-r border-secondary-container flex flex-col p-lg z-20 hidden md:flex">
+<div class="flex items-center gap-md mb-xl px-lg"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjVg2u6IPktpDKy3ZiFlXDPeK4dD_TYj-nYaRqfhdsvUtYNR44epmuge1aLMDi-kFMdWZWTehFwXFzPi-tZEiRmugZz3x1SguR0gtyZwEKv2MJ55e79ZgydnBWOuulYx0esJiM_gHqxKN5HI4xSisfFolSPmiYwqW_kc5AVCyqxyYgeZU1bOkvAoZzFkhuVxq0yPgd5cL3AuKbgBxnIeQU0UIBhziTU38snE_p0_nu11eLLTUB0khEtBkbdlNXgEzN9Q" alt="TeqCertify Logo" class="h-8 w-auto object-contain"></div>
+<button class="mb-xl w-full py-md px-lg bg-primary-container hover:bg-[#C56545] text-on-primary rounded-lg font-medium transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">add</span> Create New Course
+        </button>
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<ul class="space-y-sm">
+<li class="">
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+                    </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">school</span> Courses
+                    </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">group</span> Students
+                    </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">record_voice_over</span> Instructors
+                    </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">analytics</span> Reports
+                    </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-lg py-md bg-secondary-container text-on-secondary-container rounded-lg font-medium font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span> Settings
+                    </a>
+</li>
+</ul>
+</div>
+<div class="mt-auto pt-xl border-t border-secondary-container">
+<ul class="space-y-sm">
+<li class="">
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">help</span> Help Center
+                    </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">logout</span> Sign Out
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-[280px] w-full min-h-screen">
+<!-- TopNavBar -->
+<header class="h-16 bg-surface-container-lowest border-b border-secondary-container shadow-sm flex items-center justify-between px-xl shrink-0 z-10 hidden md:flex sticky top-0">
+<div class="flex items-center gap-xl">
+<!-- Mobile Menu Button (Visible only on smaller screens) -->
+<button class="md:hidden text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3_FmYPrbGurEEJL2-r74egTqtOCc7pIShaXFj9x8aSx8mViUbOxB8Z1TTDu1MMB8Z50kKN0rQwIJlZFhINAzHOevRb7NJ30SX_FHRnINQGaEP_2mdO73wH8j4B-cDYoPySsFce4H_V2031chws8nvIEKWIYJaWyAbWTMQAmsDhxEPWFfjSvEUbAIVZ1lkfy1RkNBrTSyMPaGq_t-xeHFZNM26rtqc0eNmHuIq5J4JwAfnLh5PmWR4BUyEBKuFtUzEtg" alt="TeqCertify Logo" class="h-8 w-auto object-contain hidden md:block"></div>
+<div class="flex items-center gap-xl">
+<nav class="hidden lg:flex items-center gap-lg">
+<a class="text-secondary hover:text-primary font-body-sm text-body-sm transition-colors duration-150 py-4" href="#">Curriculum</a>
+<a class="text-secondary hover:text-primary font-body-sm text-body-sm transition-colors duration-150 py-4" href="#">Analytics</a>
+<a class="text-secondary hover:text-primary font-body-sm text-body-sm transition-colors duration-150 py-4" href="#">Assignments</a>
+</nav>
+<div class="flex items-center gap-md border-l border-secondary-container pl-xl">
+<button class="text-secondary hover:text-primary transition-colors p-sm rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-secondary hover:text-primary transition-colors p-sm rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">settings_suggest</span>
+</button>
+<img alt="Admin User Profile" class="w-8 h-8 rounded-full border border-secondary-container object-cover ml-sm cursor-pointer" data-alt="A professional headshot of a female administrator in her 30s, wearing smart casual attire. Soft, warm natural lighting against a neutral light grey background. High-resolution portrait suitable for a premium application user profile. Minimalist and refined aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgN4mGOU-c6X0G9Todz_olfgUIMmaiAJ8uYSwu9-685hRnTELAKh9c0RMv6nyTUEwCTqBcME3hU0OPdKiRF_iPKrEWByXs_MbQwTrRzfGBYz2WLMXgYC19iCMwedq4ApQBCV2UdNCkps6vC40uDRY-I56uGPBQ62B1LDh-Yskm3rYmk5Kng5mZaWHhr9uxM151dJZlg-DYYBmCebIQRRp4J1tanmj4AhFj4n_3cMxLcoWt1Xe6ghal">
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 overflow-y-auto p-md md:p-xl lg:p-xxl bg-surface">
+<div class="max-w-[1280px] mx-auto w-full">
+<header class="mb-xl">
+<h2 class="font-display-sm text-display-sm font-semibold text-on-background mb-sm">Settings</h2>
+<p class="font-body-lg text-body-lg text-secondary">Manage your organization's preferences, branding, and integrations.</p>
+</header>
+<!-- Settings Navigation -->
+<nav aria-label="Settings Tabs" class="flex overflow-x-auto border-b border-secondary-container mb-xl custom-scrollbar">
+<ul class="flex gap-lg min-w-max px-sm">
+<li class="">
+<a class="block py-md px-sm text-secondary hover:text-primary transition-colors font-body-sm text-body-sm whitespace-nowrap" href="#">Organization</a>
+</li>
+<li class="">
+<a class="block py-md px-sm text-primary font-bold border-b-2 border-primary pb-1 font-body-sm text-body-sm whitespace-nowrap" href="#">Branding</a>
+</li>
+<li class="">
+<a class="block py-md px-sm text-secondary hover:text-primary transition-colors font-body-sm text-body-sm whitespace-nowrap" href="#">Integrations</a>
+</li>
+<li class="">
+<a class="block py-md px-sm text-secondary hover:text-primary transition-colors font-body-sm text-body-sm whitespace-nowrap" href="#">Roles &amp; Permissions</a>
+</li>
+<li class="">
+<a class="block py-md px-sm text-secondary hover:text-primary transition-colors font-body-sm text-body-sm whitespace-nowrap" href="#">Billing</a>
+</li>
+</ul>
+</nav>
+<!-- Branding Section Content -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+<!-- Form Area -->
+<div class="lg:col-span-2 space-y-xl">
+<!-- Logo Settings -->
+<section class="bg-surface-container-lowest border border-secondary-container rounded-xl p-xl shadow-sm">
+<h3 class="font-headline-sm text-headline-sm font-medium mb-sm text-on-background border-b border-surface-container pb-md">Brand Assets</h3>
+<p class="font-body-sm text-body-sm text-secondary mb-lg">Upload your institution's primary logo. We recommend an SVG or high-resolution PNG with a transparent background.</p>
+<div class="flex flex-col sm:flex-row gap-xl items-start">
+<div class="w-32 h-32 rounded-lg border border-secondary-container bg-surface flex items-center justify-center shrink-0 overflow-hidden relative group">
+<img alt="Current Logo" class="w-20 h-20 object-contain" data-alt="The current uploaded institution logo. A clean, modern geometric shape in coral primary color on a white background. It represents a stylized open book or abstract graduation cap. High-end editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDexvh0D7aEu-wiZU8gHO3TnKV4fm9X1rrBy88GB2vaNxUHK_dHV4xEPR_czzInXysDnHB9qi0lgJD0yETkqzHnVEm36W6B4pKX78JLCj30jsPwCccEO23I4ZVtEjvlGuRXF4bm4gyVR4s09JbVdNwARzsWXcbu8XqTGPmjYSBoru1Q55lLjdKVFmE2nDOf3n0ZJ1QnR11aQKq9p7aBn-Uy8h5S_Sk7ilIZSV2WzM4wAX7K42T6AzaA">
+<div class="absolute inset-0 bg-inverse-surface/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-white">edit</span>
+</div>
+</div>
+<div class="flex-1 w-full">
+<div class="border-2 border-dashed border-secondary-container hover:border-primary-container bg-surface hover:bg-surface-bright transition-colors rounded-lg p-xl flex flex-col items-center justify-center text-center cursor-pointer mb-md">
+<div class="p-sm bg-surface-container rounded-full mb-md text-secondary">
+<span class="material-symbols-outlined">cloud_upload</span>
+</div>
+<p class="font-body-sm text-body-sm font-medium text-on-background mb-xs">Click to upload or drag and drop</p>
+<p class="font-label-caps text-label-caps text-secondary uppercase tracking-wide">SVG, PNG, JPG (max. 800x400px)</p>
+</div>
+<div class="flex gap-md">
+<button class="bg-white border border-secondary-container text-on-background hover:bg-surface-container py-md px-xl rounded-lg font-body-sm text-body-sm font-medium transition-colors">
+                                            Remove
+                                        </button>
+<button class="bg-primary-container text-on-primary hover:bg-[#C56545] py-md px-xl rounded-lg font-body-sm text-body-sm font-medium transition-colors ml-auto">
+                                            Save Changes
+                                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Color Settings -->
+<section class="bg-surface-container-lowest border border-secondary-container rounded-xl p-xl shadow-sm">
+<h3 class="font-headline-sm text-headline-sm font-medium mb-sm text-on-background border-b border-surface-container pb-md">Brand Colors</h3>
+<p class="font-body-sm text-body-sm text-secondary mb-lg">Define your primary brand colors to be used across the learner interface.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<div>
+<label class="block font-body-sm text-body-sm font-medium text-on-background mb-xs">Primary Color</label>
+<p class="font-label-caps text-label-caps text-secondary mb-md">Used for primary buttons, active states, and highlights.</p>
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded shadow-sm border border-secondary-container shrink-0 bg-primary-container relative">
+<!-- Color Picker Mock -->
+<input class="opacity-0 absolute inset-0 w-full h-full cursor-pointer" type="color" value="#D97757">
+</div>
+<div class="relative flex-1">
+<span class="absolute left-md top-1/2 -translate-y-1/2 text-secondary font-code text-code">#</span>
+<input class="w-full bg-white border border-secondary-container rounded font-code text-code pl-[28px] pr-md py-md focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/10 transition-all text-on-background" type="text" value="D97757">
+</div>
+</div>
+</div>
+<div>
+<label class="block font-body-sm text-body-sm font-medium text-on-background mb-xs">Secondary Color</label>
+<p class="font-label-caps text-label-caps text-secondary mb-md">Used for secondary actions, subtle highlights, and accents.</p>
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded shadow-sm border border-secondary-container shrink-0 bg-secondary-container relative">
+<input class="opacity-0 absolute inset-0 w-full h-full cursor-pointer" type="color" value="#E7E2DA">
+</div>
+<div class="relative flex-1">
+<span class="absolute left-md top-1/2 -translate-y-1/2 text-secondary font-code text-code">#</span>
+<input class="w-full bg-white border border-secondary-container rounded font-code text-code pl-[28px] pr-md py-md focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/10 transition-all text-on-background" type="text" value="E7E2DA">
+</div>
+</div>
+</div>
+</div>
+<div class="mt-xl pt-lg border-t border-surface-container flex justify-end">
+<button class="bg-primary-container text-on-primary hover:bg-[#C56545] py-md px-xl rounded-lg font-body-sm text-body-sm font-medium transition-colors">
+                                    Update Colors
+                                </button>
+</div>
+</section>
+</div>
+<!-- Sidebar Preview -->
+<div class="lg:col-span-1">
+<section class="bg-surface-container-low border border-secondary-container rounded-xl p-xl shadow-sm sticky top-xl">
+<h3 class="font-headline-sm text-headline-sm font-medium mb-lg text-on-background flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">visibility</span> Live Preview
+                            </h3>
+<div class="bg-white border border-secondary-container rounded-lg overflow-hidden shadow-sm relative">
+<!-- Mock UI Header -->
+<div class="h-12 bg-white border-b border-secondary-container flex items-center px-md gap-sm">
+<div class="w-6 h-6 rounded bg-surface-container flex items-center justify-center shrink-0">
+<img alt="Logo Preview" class="w-4 h-4 object-contain" data-alt="A small preview version of the uploaded institution logo. A clean, modern geometric shape in coral primary color on a white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPzNMPLRAlh_6E7I9eOveGY8KFgfNECItlZ-5ZyewWJTzEhXP0u8gUneeIxKjm--m2qn3Qdp7EZ2JtdZN21CYfeTYd2qYPgbPcprUlQcoEgUDxN0QncN0MiJkE2owZw0ydUO-MoPSuo7bLv8YQgJJgwb-twil968cHY_m_X3YlF8M9OaZHnRGSDAUcaNdZ7GAmyQ1x4PUPV3OgYvHRlx6yhompkuixCUrEDnHIpoFAJ9l8Esc79cDX">
+</div>
+<div class="h-2 w-16 bg-surface-dim rounded"></div>
+<div class="h-6 w-6 rounded-full bg-surface-dim ml-auto"></div>
+</div>
+<!-- Mock UI Content -->
+<div class="p-md bg-background flex flex-col gap-md">
+<div class="h-3 w-24 bg-surface-dim rounded mb-sm"></div>
+<div class="bg-white p-sm rounded border border-secondary-container shadow-[0_1px_2px_rgba(31,30,29,0.04)]">
+<div class="h-2 w-full bg-surface-container rounded mb-sm"></div>
+<div class="h-2 w-3/4 bg-surface-container rounded"></div>
+</div>
+<div class="mt-sm self-start py-1.5 px-md bg-primary-container text-white rounded text-[10px] font-medium tracking-wide">
+                                        Primary Button
+                                    </div>
+</div>
+</div>
+<p class="font-label-caps text-label-caps text-secondary text-center mt-md">Student Portal View</p>
+</section>
+</div>
+</div>
+<!-- Integrations Teaser (As requested by prompt, but typically tab content. Adding as a distinct section for this demo) -->
+<div class="mt-xxl border-t border-secondary-container pt-xxl">
+<header class="mb-xl">
+<h2 class="font-display-sm text-display-sm font-semibold text-on-background mb-sm">Quick Integrations</h2>
+<p class="font-body-lg text-body-lg text-secondary">Connect popular tools to enhance your learning environment.</p>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-xl">
+<!-- Integration Card: Zoom -->
+<div class="bg-surface-container-lowest border border-secondary-container rounded-xl p-xl shadow-[0_1px_2px_rgba(31,30,29,0.04)] flex flex-col hover:border-primary-fixed-dim transition-colors group">
+<div class="w-12 h-12 bg-[#2D8CFF]/10 rounded-lg flex items-center justify-center mb-md border border-[#2D8CFF]/20">
+<span class="material-symbols-outlined text-[#2D8CFF] text-[28px]">videocam</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-medium text-on-background mb-xs">Zoom</h4>
+<p class="font-body-sm text-body-sm text-secondary mb-xl flex-1">Host live sessions, automatically track attendance, and record lectures directly within courses.</p>
+<button class="w-full bg-white border border-secondary-container text-on-background hover:bg-surface-container py-md px-xl rounded-lg font-body-sm text-body-sm font-medium transition-colors">
+                                Connect
+                            </button>
+</div>
+<!-- Integration Card: Slack -->
+<div class="bg-surface-container-lowest border border-secondary-container rounded-xl p-xl shadow-[0_1px_2px_rgba(31,30,29,0.04)] flex flex-col hover:border-primary-fixed-dim transition-colors group">
+<div class="w-12 h-12 bg-[#4A154B]/10 rounded-lg flex items-center justify-center mb-md border border-[#4A154B]/20">
+<span class="material-symbols-outlined text-[#4A154B] text-[28px]">forum</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-medium text-on-background mb-xs">Slack</h4>
+<p class="font-body-sm text-body-sm text-secondary mb-xl flex-1">Sync course announcements to channels and enable seamless communication for study groups.</p>
+<button class="w-full bg-white border border-secondary-container text-on-background hover:bg-surface-container py-md px-xl rounded-lg font-body-sm text-body-sm font-medium transition-colors">
+                                Connect
+                            </button>
+</div>
+<!-- Integration Card: SSO -->
+<div class="bg-surface-container-lowest border border-secondary-container rounded-xl p-xl shadow-[0_1px_2px_rgba(31,30,29,0.04)] flex flex-col hover:border-primary-fixed-dim transition-colors group">
+<div class="w-12 h-12 bg-tertiary/10 rounded-lg flex items-center justify-center mb-md border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary text-[28px]">key</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-medium text-on-background mb-xs">Enterprise SSO</h4>
+<p class="font-body-sm text-body-sm text-secondary mb-xl flex-1">Configure SAML/OAuth to allow students and staff to log in securely using existing credentials.</p>
+<button class="w-full bg-white border border-secondary-container text-on-background hover:bg-surface-container py-md px-xl rounded-lg font-body-sm text-body-sm font-medium transition-colors">
+                                Configure
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

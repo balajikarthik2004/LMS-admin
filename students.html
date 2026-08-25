@@ -1,0 +1,504 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Learners Directory - LMS Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-container": "#e7e2da",
+                      "secondary": "#615e58",
+                      "primary-fixed": "#ffdbd0",
+                      "on-primary-fixed": "#390b00",
+                      "surface-bright": "#fdf8f6",
+                      "background": "#fdf8f6",
+                      "surface-container-low": "#f7f3f0",
+                      "primary-container": "#d97757",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed": "#e7e2da",
+                      "surface-container-high": "#ece7e5",
+                      "inverse-surface": "#31302f",
+                      "secondary-fixed-dim": "#cbc6bf",
+                      "on-secondary-fixed": "#1d1b17",
+                      "on-tertiary-container": "#103115",
+                      "on-primary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "tertiary": "#446645",
+                      "tertiary-container": "#779b76",
+                      "surface-dim": "#ddd9d7",
+                      "surface-container": "#f1edeb",
+                      "on-surface-variant": "#55433d",
+                      "on-error-container": "#93000a",
+                      "tertiary-fixed": "#c6edc3",
+                      "on-secondary-fixed-variant": "#494641",
+                      "on-secondary-container": "#67645e",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-highest": "#e6e2df",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed-dim": "#aad0a8",
+                      "outline-variant": "#dbc1b9",
+                      "on-primary-fixed-variant": "#7a2f15",
+                      "primary-fixed-dim": "#ffb59e",
+                      "inverse-primary": "#ffb59e",
+                      "on-background": "#1c1b1a",
+                      "primary": "#99462a",
+                      "surface-variant": "#e6e2df",
+                      "on-tertiary-fixed": "#012107",
+                      "surface": "#fdf8f6",
+                      "on-primary-container": "#541400",
+                      "inverse-on-surface": "#f4f0ee",
+                      "surface-tint": "#99462a",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed-variant": "#2d4e2f",
+                      "outline": "#88726c",
+                      "on-surface": "#1c1b1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "xxl": "32px",
+                      "gutter": "16px",
+                      "md": "12px",
+                      "xl": "24px",
+                      "container-margin": "24px",
+                      "lg": "16px",
+                      "xs": "4px",
+                      "huge": "48px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "code": ["JetBrains Mono"],
+                      "body-lg": ["Inter"],
+                      "display-sm": ["Inter"],
+                      "label-caps": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "body-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                      "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                      "code": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["15px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-sm": ["30px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-sm": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                      "body-sm": ["14px", {"lineHeight": "21px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom scrollbar for side panel */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #dbc1b9;
+            border-radius: 4px;
+        }
+        
+        /* Slide in animation */
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        .slide-panel {
+            animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg min-h-screen flex antialiased">
+<!-- SideNavBar Component -->
+<nav class="bg-surface-container-low border-r border-secondary-container fixed left-0 top-0 h-screen w-[280px] flex flex-col p-lg z-20 transition-all duration-200 ease-in-out hidden md:flex">
+<!-- Header -->
+<div class="flex items-center gap-md mb-xl px-sm pt-sm"><div class="h-10 shrink-0"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMkU7AX2C9nOIz0ZL5d1orAzz0TscOZR2DgOzuiGxSTTUgT_KwjEugvqFSnw0geXOp73Ap9NBmErBPY94x0KWqUai9PZ3k-zRoT4TFzrGgmY8WrN4hQbYfr1dv7siDPOwb8_8HiWxawWgBE6CZxFrS4w5GY53urzSyMU6Ux7qS5PzpX-Y80iW2Y71E0smCmUKfYRbF9-vBuMxjG865jmnczo_6f_3c35PeEcAbn-LX32wroeVNI7Vk-rBeFQ-Q3YejkQ" alt="TeqCertify Logo" class="h-full w-auto object-contain"></div></div>
+<!-- Navigation Tabs -->
+<div class="flex-1 flex flex-col gap-sm overflow-y-auto custom-scrollbar">
+<!-- Dashboard -->
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="">Dashboard</span>
+</a>
+<!-- Courses -->
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="">Courses</span>
+</a>
+<!-- Students (ACTIVE) -->
+<a class="flex items-center gap-md px-lg py-md bg-secondary-container text-on-secondary-container rounded-lg font-medium font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined filled-icon">group</span>
+<span class="">Students</span>
+</a>
+<!-- Instructors -->
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">record_voice_over</span>
+<span class="">Instructors</span>
+</a>
+<!-- Reports -->
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="">Reports</span>
+</a>
+<!-- Settings -->
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="">Settings</span>
+</a>
+</div>
+<!-- CTA -->
+<div class="mt-xl mb-lg">
+<button class="w-full bg-primary-container hover:bg-[#C56545] text-on-primary rounded-lg py-md px-lg font-body-sm text-body-sm transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Create New Course
+            </button>
+</div>
+<!-- Footer Tabs -->
+<div class="border-t border-secondary-container pt-lg flex flex-col gap-sm">
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="">Help Center</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="">Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Workspace Area -->
+<div class="flex-1 flex flex-col md:pl-[280px] w-full min-h-screen relative">
+<!-- TopNavBar Component -->
+<header class="bg-surface-container-lowest border-b border-secondary-container shadow-sm fixed top-0 right-0 h-16 md:left-[280px] left-0 flex justify-between items-center px-xl w-full z-10 md:w-auto transition-colors duration-150">
+<!-- Left Side: Product Name & Mobile Menu -->
+<div class="flex items-center gap-md">
+<button class="md:hidden text-secondary p-sm hover:bg-surface-container-high rounded-md">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="h-8 md:hidden shrink-0"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzqN-H40i4xxPWKLm9zKWeWKXZSB6dQJDNt18nCMiH8Ag9_1z9aJLgR3eqsu8W8LuLRMvDmilFILuNh72y0RHagvlAOfAfIw8-0ggvBSDzykbqhn4iEDJoANED8FAt1cAWuV89_7V0C7zcSPinVtJYuKIuUjK5nYB_WWSp_YW5Ab0L1bCAFIhEJnlbwQ8h5-m0pst_6Dz5PlI0IVSGzyyUi6Dih9EmU7f3VrfbpHIJW0aIrSjQO24rIe3GLI21gOWN5Q" alt="TeqCertify Logo" class="h-full w-auto object-contain"></div>
+</div>
+<!-- Center: Navigation Links -->
+<nav class="hidden lg:flex items-center gap-xxl h-full">
+<a class="text-secondary hover:text-primary font-body-sm text-body-sm flex items-center h-full hover:bg-surface-container transition-colors px-md" href="#">Curriculum</a>
+<a class="text-secondary hover:text-primary font-body-sm text-body-sm flex items-center h-full hover:bg-surface-container transition-colors px-md" href="#">Analytics</a>
+<a class="text-secondary hover:text-primary font-body-sm text-body-sm flex items-center h-full hover:bg-surface-container transition-colors px-md" href="#">Assignments</a>
+</nav>
+<!-- Right Side: Search, Actions, Profile -->
+<div class="flex items-center gap-lg">
+<!-- Search (on_left configuration adaptation for space) -->
+<div class="relative hidden md:block w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-[18px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-secondary-container rounded-md font-body-sm text-body-sm text-on-background focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/10 placeholder:text-secondary-fixed-dim transition-all" placeholder="Search..." type="text">
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-sm text-secondary hover:text-primary hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-sm text-secondary hover:text-primary hover:bg-surface-container-high rounded-full transition-colors hidden sm:block">
+<span class="material-symbols-outlined">settings_suggest</span>
+</button>
+</div>
+<button class="hidden sm:block text-primary-container font-body-sm text-body-sm font-medium hover:text-[#C56545] transition-colors ml-sm">
+                    Quick Action
+                </button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-secondary-container ml-sm shrink-0 cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female administrator in a well-lit office setting. She is wearing a smart casual warm beige blazer, smiling warmly. The background is a softly blurred modern academic space with natural light. The mood is approachable yet authoritative, fitting for an LMS Admin user profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAvQvf5oNoSBedeQ0o4fv6DggAgrpqPWm8U3my3YpCodnPmzopl-JJwRPQIbrjhDYxMZC0POFAX0mG-6350zIbnHGtjwh4YToZ1yt7Bvq7fq4fXRzxKNP4Uf-oE7pcZkdlLBh2DofdZxfPagz21uB9BR6rwj5Dq3X3d4VpqgBiopKSBSRJc-0XxVhLyGPHv_Ein2auDlY52bnwMVQKlEucijOaAo0Sd97Fxb_oYUYRWe7Ygl9VRJml">
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 mt-16 p-lg md:p-xl max-w-[1280px] w-full mx-auto flex flex-col gap-xl">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md mt-sm">
+<div>
+<h2 class="font-display-sm text-display-sm text-on-background">Learners Directory</h2>
+<p class="font-body-sm text-body-sm text-secondary mt-xs">Manage and monitor student progress across all active cohorts.</p>
+</div>
+<div class="flex items-center gap-md">
+<button class="flex items-center gap-sm px-md py-2 bg-surface-container-lowest border border-secondary-container rounded-md font-body-sm text-body-sm text-on-surface hover:bg-surface-container-high transition-colors shadow-[0_1px_2px_rgba(31,30,29,0.04)]">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filter
+                    </button>
+<button class="flex items-center gap-sm px-md py-2 bg-surface-container-lowest border border-secondary-container rounded-md font-body-sm text-body-sm text-on-surface hover:bg-surface-container-high transition-colors shadow-[0_1px_2px_rgba(31,30,29,0.04)]">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export
+                    </button>
+</div>
+</div>
+<!-- Table Container (Bento/Card Style) -->
+<div class="bg-surface-container-lowest rounded-xl border border-secondary-container shadow-[0_1px_2px_rgba(31,30,29,0.04)] overflow-hidden flex flex-col">
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-md px-lg py-md border-b border-secondary-container bg-surface-container-lowest font-label-caps text-label-caps text-on-secondary-container items-center">
+<div class="col-span-5 sm:col-span-4">Learner Name</div>
+<div class="col-span-3 hidden sm:block">Cohort</div>
+<div class="col-span-3 hidden md:block">Overall Progress</div>
+<div class="col-span-3 sm:col-span-2 hidden sm:block">Last Active</div>
+<div class="col-span-7 sm:col-span-3 text-right">Status</div>
+</div>
+<!-- List Items -->
+<div class="flex flex-col divide-y divide-secondary-container">
+<!-- Row 1 (Normal) -->
+<div class="grid grid-cols-12 gap-md px-lg py-md items-center hover:bg-[#F5F4EE] transition-colors cursor-pointer group" onclick="toggleSidePanel('Eleanor Vance')">
+<div class="col-span-5 sm:col-span-4 flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-secondary-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of a young female student, early 20s, with curly hair, looking directly at the camera with a subtle, determined expression. Soft, warm natural lighting from a nearby window illuminates her face. The background is a clean, out-of-focus white wall, maintaining a calm, editorial portrait style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqxw2DPaVJ4y-aiRnXMlemrqhOq7nfQGWf2KHcThxVGVwpcoiQivbRSwiTLZ7MdrBwCbf7dYBjmFqrNqz6ocODopN8tGPK2tDmqnfrE38PK64TYHxSH5STKarwysnUOI5UjL3UvYmzdR-Hd38fOCm-FDsxBgshsjp-yn7xtrxLn_-u4egytvj8rQH8Nm6o73cBeWcwhTyKxfnLZvsJR-gtEYVsf94JQWyJHkN9OVdj2wPVC3uVl9-d">
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-medium text-on-background group-hover:text-primary transition-colors">Eleanor Vance</span>
+<span class="font-code text-code text-secondary-fixed-dim">ID: #94821</span>
+</div>
+</div>
+<div class="col-span-3 hidden sm:flex items-center">
+<span class="px-2 py-1 bg-[#F0EBE0] text-[#6B6862] rounded font-label-caps text-[10px]">Fall 2024</span>
+</div>
+<div class="col-span-3 hidden md:flex flex-col gap-xs pr-lg">
+<div class="flex justify-between font-code text-[11px] text-secondary">
+<span class="">78%</span>
+<span class="">On Track</span>
+</div>
+<div class="w-full bg-secondary-container rounded-full h-[6px] overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 78%"></div>
+</div>
+</div>
+<div class="col-span-3 sm:col-span-2 hidden sm:flex items-center font-body-sm text-body-sm text-secondary">
+                            2 hours ago
+                        </div>
+<div class="col-span-7 sm:col-span-3 flex justify-end items-center gap-md">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-full font-label-caps text-[11px] border border-outline-variant/30">Active</span>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+<!-- Row 2 (At Risk - Danger Brick) -->
+<div class="grid grid-cols-12 gap-md px-lg py-md items-center hover:bg-[#F5F4EE] transition-colors cursor-pointer group" onclick="toggleSidePanel('Marcus Chen')">
+<div class="col-span-5 sm:col-span-4 flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-error-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of a young male student, mid-20s, with short dark hair and glasses. He appears slightly contemplative or stressed. The lighting is slightly cooler, casting soft shadows to emphasize a serious mood. The background is a minimal, muted studio grey, fitting an editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOKPJZY_QhYihuKBXncMzyj5iWcXeNLXTtjh9nOM3-CpJp_-7F3r8idn6jqDI_gTcu1iWBYsDTddf-NaOYcFLnoM3y5XwG-dsy8vPESAGaAgedZkXumecaRVCUj6jQTRZZdfbk00A0aGLaVDLQ0ghkfco_2Vg38dZoJBM1QwKlYLvibhkbnSxjK5GNc_eWUxetX95zGfp51XD9k-mVKfUSh3biouY6p_zuQLNRk1Q86417GQdxSpPo">
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-medium text-on-background group-hover:text-primary transition-colors">Marcus Chen</span>
+<span class="font-code text-code text-secondary-fixed-dim">ID: #94855</span>
+</div>
+</div>
+<div class="col-span-3 hidden sm:flex items-center">
+<span class="px-2 py-1 bg-[#F0EBE0] text-[#6B6862] rounded font-label-caps text-[10px]">Fall 2024</span>
+</div>
+<div class="col-span-3 hidden md:flex flex-col gap-xs pr-lg">
+<div class="flex justify-between font-code text-[11px] text-error">
+<span class="">32%</span>
+<span class="">Falling Behind</span>
+</div>
+<div class="w-full bg-secondary-container rounded-full h-[6px] overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 32%"></div>
+</div>
+</div>
+<div class="col-span-3 sm:col-span-2 hidden sm:flex items-center font-body-sm text-body-sm text-error">
+                            14 days ago
+                        </div>
+<div class="col-span-7 sm:col-span-3 flex justify-end items-center gap-md">
+<span class="px-3 py-1 bg-error-container text-on-error-container rounded-full font-label-caps text-[11px] flex items-center gap-xs border border-error/20">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                                At Risk
+                            </span>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+<!-- Row 3 (Normal) -->
+<div class="grid grid-cols-12 gap-md px-lg py-md items-center hover:bg-[#F5F4EE] transition-colors cursor-pointer group">
+<div class="col-span-5 sm:col-span-4 flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-secondary-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="A bright, optimistic portrait of an adult female student, 30s, wearing casual professional attire. She is smiling confidently. The lighting is warm and airy, creating a fresh, clean aesthetic. The background is a soft, minimal cream wall with a hint of natural plant shadow, maintaining a calm tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOIJ8Fw6uOa4cjUMWAayvbG-tmXyydkR0kT8OrEXO9epKsdhAbb7pbzRxocUt70K89P5rBzU8MlM7RZk8xgfQVICp6ZrMGlmdgA5nRSW7OGMdDBO3rh-rvWVN96h9SjEuHN9eiUfk2onr9aOrBJ5J17MRtYhzHLSvZLzkPGsUefzED59Tkk50i43WsVUMfQ4re8p_JgwW5LbURVElT97c0dSoz246O55UQGafKT_hJ2WdaDa20gP1_">
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-medium text-on-background group-hover:text-primary transition-colors">Sarah Jenkins</span>
+<span class="font-code text-code text-secondary-fixed-dim">ID: #94902</span>
+</div>
+</div>
+<div class="col-span-3 hidden sm:flex items-center">
+<span class="px-2 py-1 bg-[#F0EBE0] text-[#6B6862] rounded font-label-caps text-[10px]">Spring 2024</span>
+</div>
+<div class="col-span-3 hidden md:flex flex-col gap-xs pr-lg">
+<div class="flex justify-between font-code text-[11px] text-tertiary">
+<span class="">95%</span>
+<span class="">Excelling</span>
+</div>
+<div class="w-full bg-secondary-container rounded-full h-[6px] overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 95%"></div>
+</div>
+</div>
+<div class="col-span-3 sm:col-span-2 hidden sm:flex items-center font-body-sm text-body-sm text-secondary">
+                            Just now
+                        </div>
+<div class="col-span-7 sm:col-span-3 flex justify-end items-center gap-md">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-full font-label-caps text-[11px] border border-tertiary/20">Active</span>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination (Simple) -->
+<div class="flex justify-between items-center mt-md">
+<span class="font-body-sm text-body-sm text-secondary">Showing 1 to 3 of 124 learners</span>
+<div class="flex gap-xs">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-secondary-container bg-surface-container-lowest text-secondary hover:bg-surface-container-high disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-secondary-container bg-surface-container-lowest text-secondary hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+<!-- Slide-in Profile Panel (Initially Hidden) -->
+<!-- Backdrop -->
+<div class="fixed inset-0 bg-surface-container-lowest/60 backdrop-blur-sm z-30 hidden transition-opacity opacity-0" id="panel-backdrop" onclick="toggleSidePanel()"></div>
+<!-- Panel -->
+<div class="fixed top-0 right-0 h-screen w-full sm:w-[420px] bg-surface-container-lowest border-l border-secondary-container shadow-[-4px_0_24px_rgba(31,30,29,0.08)] z-40 transform translate-x-full transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] flex flex-col" id="side-panel">
+<!-- Panel Header -->
+<div class="p-xl border-b border-secondary-container flex justify-between items-start">
+<div class="flex gap-md">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-surface-container-lowest shadow-sm shrink-0">
+<img class="w-full h-full object-cover" data-alt="Detailed portrait matching the selected student. A professional, calm editorial headshot shot against a crisp white background. Natural, warm lighting highlights facial features softly." id="panel-avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7BMsavmP_hqqBW7tftzx9nV9fDTHCCQxnV2-EdtWLrz49HuYtbvc0tVWz7KmpPjvxZP5sHc44Wl9eoRHKAJx3prZEobV2w6DGqzpPZn-b56cqeatsfy3C8kN3XSzpc4oaHowWK5VodBql71tAXW6x8vWo-VjspsgQCW9TvoOlL5gsb9-WIBNbZa4hGeUIhhaKSsEHEzAeWK_nc42azSf8gwVwX8HEPYNaT4UaJ4oucZsO66J9x_AC">
+</div>
+<div class="flex flex-col justify-center">
+<h3 class="font-headline-sm text-headline-sm font-medium text-on-background" id="panel-name">Learner Name</h3>
+<p class="font-body-sm text-body-sm text-secondary mt-xs">Computer Science, B.S.</p>
+<div class="flex gap-sm mt-sm">
+<a class="text-primary hover:underline font-body-sm text-[13px] flex items-center gap-xs" href="#">
+<span class="material-symbols-outlined text-[14px]">mail</span> Email
+                        </a>
+</div>
+</div>
+</div>
+<button class="p-sm text-secondary hover:bg-surface-container rounded-full transition-colors" onclick="toggleSidePanel()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Panel Scrollable Content -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-xl flex flex-col gap-xl">
+<!-- Quick Stats -->
+<div class="grid grid-cols-2 gap-md">
+<div class="p-md rounded-lg border border-secondary-container bg-surface-bright flex flex-col gap-xs">
+<span class="font-label-caps text-label-caps text-secondary">Current GPA</span>
+<span class="font-headline-sm text-headline-sm text-on-background">3.4</span>
+</div>
+<div class="p-md rounded-lg border border-secondary-container bg-surface-bright flex flex-col gap-xs">
+<span class="font-label-caps text-label-caps text-secondary">Credits Earned</span>
+<span class="font-headline-sm text-headline-sm text-on-background">86</span>
+</div>
+</div>
+<!-- Enrolled Courses -->
+<div>
+<h4 class="font-body-sm text-body-sm font-medium text-on-background mb-md border-b border-secondary-container pb-sm">Enrolled Courses</h4>
+<div class="flex flex-wrap gap-sm">
+<span class="px-3 py-1.5 bg-[#F0EBE0] text-[#6B6862] rounded-md font-body-sm text-[13px] border border-outline-variant/50">CS301: Data Structures</span>
+<span class="px-3 py-1.5 bg-[#F0EBE0] text-[#6B6862] rounded-md font-body-sm text-[13px] border border-outline-variant/50">ENG205: Technical Writing</span>
+<span class="px-3 py-1.5 bg-error-container/30 text-on-error-container rounded-md font-body-sm text-[13px] border border-error-container">MAT410: Linear Algebra</span>
+</div>
+</div>
+<!-- Assessment History -->
+<div>
+<h4 class="font-body-sm text-body-sm font-medium text-on-background mb-md border-b border-secondary-container pb-sm flex justify-between items-center">
+                    Assessment History
+                    <button class="text-primary hover:underline text-[12px] font-normal">View All</button>
+</h4>
+<div class="flex flex-col gap-md relative before:absolute before:inset-y-2 before:left-[7px] before:w-[2px] before:bg-secondary-container">
+<!-- Timeline Item 1 -->
+<div class="flex gap-md relative">
+<div class="w-[16px] h-[16px] rounded-full bg-surface-container-lowest border-2 border-primary-container z-10 shrink-0 mt-1"></div>
+<div class="flex-1 bg-surface-bright p-md rounded-lg border border-secondary-container">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-body-sm text-[13px] font-medium text-on-background">Midterm Exam - CS301</span>
+<span class="font-code text-[11px] text-secondary">Oct 12</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-body-sm text-body-sm text-tertiary">Grade: A- (91%)</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="flex gap-md relative">
+<div class="w-[16px] h-[16px] rounded-full bg-surface-container-lowest border-2 border-error z-10 shrink-0 mt-1"></div>
+<div class="flex-1 bg-surface-bright p-md rounded-lg border border-secondary-container">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-body-sm text-[13px] font-medium text-on-background">Quiz 3 - MAT410</span>
+<span class="font-code text-[11px] text-secondary">Oct 05</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-body-sm text-body-sm text-error">Grade: D (64%)</span>
+</div>
+<p class="font-body-sm text-[12px] text-secondary mt-sm italic">Flagged for review.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Panel Footer -->
+<div class="p-lg border-t border-secondary-container bg-surface-container-lowest">
+<button class="w-full py-md px-lg rounded-lg border border-[#E8E6DC] text-[#6B6862] font-body-sm text-body-sm hover:bg-surface-container transition-colors flex items-center justify-center gap-sm bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[18px]">note_add</span>
+                Add Administrative Note
+            </button>
+</div>
+</div>
+<script>
+        function toggleSidePanel(name = null) {
+            const panel = document.getElementById('side-panel');
+            const backdrop = document.getElementById('panel-backdrop');
+            const nameEl = document.getElementById('panel-name');
+            
+            if (name) {
+                nameEl.textContent = name;
+            }
+
+            if (panel.classList.contains('translate-x-full')) {
+                // Open
+                backdrop.classList.remove('hidden');
+                // Small delay to allow block render before opacity transition
+                setTimeout(() => {
+                    backdrop.classList.remove('opacity-0');
+                    backdrop.classList.add('opacity-100');
+                }, 10);
+                
+                panel.classList.remove('translate-x-full');
+                panel.classList.add('translate-x-0');
+            } else {
+                // Close
+                backdrop.classList.remove('opacity-100');
+                backdrop.classList.add('opacity-0');
+                
+                panel.classList.remove('translate-x-0');
+                panel.classList.add('translate-x-full');
+                
+                // Hide backdrop after transition
+                setTimeout(() => {
+                    backdrop.classList.add('hidden');
+                }, 300);
+            }
+        }
+    </script>
+</body></html>

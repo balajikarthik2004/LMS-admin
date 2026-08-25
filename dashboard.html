@@ -1,0 +1,326 @@
+<!DOCTYPE html><html class="h-full" lang="en" style=""><svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>LMS Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#e7e2da",
+                        "secondary": "#615e58",
+                        "primary-fixed": "#ffdbd0",
+                        "on-primary-fixed": "#390b00",
+                        "surface-bright": "#fdf8f6",
+                        "background": "#fdf8f6",
+                        "surface-container-low": "#f7f3f0",
+                        "primary-container": "#d97757",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#e7e2da",
+                        "surface-container-high": "#ece7e5",
+                        "inverse-surface": "#31302f",
+                        "secondary-fixed-dim": "#cbc6bf",
+                        "on-secondary-fixed": "#1d1b17",
+                        "on-tertiary-container": "#103115",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary": "#446645",
+                        "tertiary-container": "#779b76",
+                        "surface-dim": "#ddd9d7",
+                        "surface-container": "#f1edeb",
+                        "on-surface-variant": "#55433d",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#c6edc3",
+                        "on-secondary-fixed-variant": "#494641",
+                        "on-secondary-container": "#67645e",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e6e2df",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#aad0a8",
+                        "outline-variant": "#dbc1b9",
+                        "on-primary-fixed-variant": "#7a2f15",
+                        "primary-fixed-dim": "#ffb59e",
+                        "inverse-primary": "#ffb59e",
+                        "on-background": "#1c1b1a",
+                        "primary": "#99462a",
+                        "surface-variant": "#e6e2df",
+                        "on-tertiary-fixed": "#012107",
+                        "surface": "#fdf8f6",
+                        "on-primary-container": "#541400",
+                        "inverse-on-surface": "#f4f0ee",
+                        "surface-tint": "#99462a",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#2d4e2f",
+                        "outline": "#88726c",
+                        "on-surface": "#1c1b1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xxl": "32px",
+                        "gutter": "16px",
+                        "md": "12px",
+                        "xl": "24px",
+                        "container-margin": "24px",
+                        "lg": "16px",
+                        "xs": "4px",
+                        "huge": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "code": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "display-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                        "code": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-sm": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "21px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface h-full flex antialiased">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen w-[280px] fixed left-0 top-0 border-r border-secondary-container bg-surface-container-low">
+<div class="p-lg border-b border-secondary-container flex items-center gap-md"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqdmXHcCvAhMk1F4OymtP1TzO6HD-5smQ9kRu-8Qws82R3yfIHhct4cuR2Z8Bstnoy7vLMQcjw2oYEesPj_BdlWtHBDNbXzcBpe8GH5LFG_ET-lgLXpndQlO4xdNFzlYb72dO3inzUCPZmr7gjrSGmNUg88P2xo6Wv1WAcvlzzK0BcqTz29KPvT3iC9QkK-YMvM1eSN7Cnwv7nO732QyxeqF71ET8lqdYq0m6scx8EXhApVUM3Jloih3GslaJU18FWaQ" alt="TeqCertify Logo" class="h-10 w-auto object-contain"></div>
+<div class="flex-1 overflow-y-auto py-md px-md space-y-xs">
+<a class="flex items-center gap-md px-lg py-md bg-secondary-container text-on-secondary-container rounded-lg font-medium transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-body-sm text-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-body-sm text-body-sm">Courses</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-sm text-body-sm">Students</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">record_voice_over</span>
+<span class="font-body-sm text-body-sm">Instructors</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-sm text-body-sm">Reports</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-sm text-body-sm">Settings</span>
+</a>
+</div>
+<div class="p-md border-t border-secondary-container space-y-xs">
+<button class="w-full bg-primary-container text-on-primary py-md px-lg rounded-lg font-body-sm text-body-sm font-medium hover:bg-primary transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Create New Course
+            </button>
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-sm text-body-sm">Help Center</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-secondary hover:bg-surface-container-high transition-colors transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-sm text-body-sm">Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-[280px] min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest h-16 border-b border-secondary-container shadow-sm flex justify-between items-center px-xl sticky top-0 z-10"><div class="md:hidden flex items-center mr-lg"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOBcwdzpqTSAMbOHARIv5o_9Jczk9ihoSP3cj59cxmKalm9oa7N7gCzdFtS5x2vpsLo_ikFlns3OxetBlc4etTPUA906mTT9YzUqITq9YPUABjX4CR8BIZv4LA4jx7lkohrHTHsZwEdIdoE5ue0EH8358htypyKu5JJOXzaSvgEV1kHb7uxqP-GTqhRl0xGUPBUBJtKji4Nxe-RqOudkYtK2nuBl4egjFr-jsSrKiiiDYDd8QEN9aSNKdM-9DqL3vm4w" alt="TeqCertify Logo" class="h-8 w-auto object-contain"></div>
+<div class="flex items-center gap-xl">
+<!-- Mobile Menu Button -->
+<button class="md:hidden text-secondary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="hidden md:flex items-center bg-surface-container-low px-md py-sm rounded border border-secondary-container focus-within:border-primary-container transition-colors">
+<span class="material-symbols-outlined text-secondary text-[20px] mr-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm p-0 w-64 text-on-surface placeholder:text-secondary" placeholder="Search..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings_suggest</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container overflow-hidden ml-sm border border-secondary-container">
+<img class="w-full h-full object-cover" data-alt="A close up, high quality headshot portrait of a professional administrator in a well lit office environment. Soft, warm natural light illuminating their face. Minimalist, modern office background slightly out of focus. Editorial style photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQUvSjpPaBMvPl2IqCuJXw07ZXmV2dkh_xkcV7N2XO-hzPteK4csmyseO9uzR3V26IF9kEbvPbZq0I2Jt13GsnrWLnO4Wuxni7SXYKt9Nr6ZLdOiUtQVPtfxrJ7rPgmpC2rKjthJqX76zW9vXhuUSs_RRVn8FmA_cUWsro8TaxM2hXTBvvonBiLPtgybho30ycC5lyfoSvSPh2zRGJ756oV4OkXzgVBn_CBktLoCLo6PFutQeXclkw">
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-container-margin md:p-xxl overflow-x-hidden max-w-[1280px] mx-auto w-full space-y-xxl">
+<!-- Greeting Header -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Good morning, Admin</h2>
+<p class="font-body-lg text-body-lg text-secondary mt-sm">Here's what's happening in your learning platform today.</p>
+</div>
+<div class="text-right">
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-wider block mb-xs">Platform Status</span>
+<span class="inline-flex items-center gap-xs bg-tertiary-fixed text-on-tertiary-fixed px-md py-xs rounded-full font-body-sm text-body-sm font-medium border border-tertiary-container">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+                        All Systems Operational
+                    </span>
+</div>
+</section>
+<!-- KPI Tiles -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+<!-- Tile 1 -->
+<div class="bg-surface-container-lowest border border-[#E8E6DC] rounded p-xl shadow-[0_1px_2px_rgba(31,30,29,0.04)] relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<div class="flex justify-between items-start mb-md">
+<p class="font-label-caps text-label-caps text-secondary uppercase">Active Learners</p>
+<span class="material-symbols-outlined text-secondary opacity-50">group</span>
+</div>
+<div class="flex items-baseline gap-sm"><h3 class="font-display-sm text-display-sm text-on-surface">12,482</h3><span class="font-body-sm text-body-sm text-tertiary flex items-center"><span class="material-symbols-outlined text-[16px]">trending_up</span> (+4.2%)</span></div>
+</div>
+<!-- Tile 2 -->
+<div class="bg-surface-container-lowest border border-[#E8E6DC] rounded p-xl shadow-[0_1px_2px_rgba(31,30,29,0.04)] relative overflow-hidden group">
+<div class="flex justify-between items-start mb-md">
+<p class="font-label-caps text-label-caps text-secondary uppercase">Courses Live</p>
+<span class="material-symbols-outlined text-secondary opacity-50">library_books</span>
+</div>
+<div class="flex items-baseline gap-sm">
+<h3 class="font-display-sm text-display-sm text-on-surface">348</h3>
+<span class="font-body-sm text-body-sm text-secondary flex items-center">
+<span class="material-symbols-outlined text-[16px]">horizontal_rule</span> 0%
+                        </span>
+</div>
+</div>
+<!-- Tile 3 -->
+<div class="bg-surface-container-lowest border border-[#E8E6DC] rounded p-xl shadow-[0_1px_2px_rgba(31,30,29,0.04)] relative overflow-hidden group">
+<div class="flex justify-between items-start mb-md">
+<p class="font-label-caps text-label-caps text-secondary uppercase">Completion Rate</p>
+<span class="material-symbols-outlined text-secondary opacity-50">task_alt</span>
+</div>
+<div class="flex items-baseline gap-sm">
+<h3 class="font-display-sm text-display-sm text-on-surface">78.5%</h3>
+<span class="font-body-sm text-body-sm text-tertiary flex items-center">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> 1.2%
+                        </span>
+</div>
+</div>
+<!-- Tile 4 -->
+<div class="bg-surface-container-lowest border border-[#E8E6DC] rounded p-xl shadow-[0_1px_2px_rgba(31,30,29,0.04)] relative overflow-hidden group">
+<div class="flex justify-between items-start mb-md">
+<p class="font-label-caps text-label-caps text-secondary uppercase">Avg. Assessment Score</p>
+<span class="material-symbols-outlined text-secondary opacity-50">grading</span>
+</div>
+<div class="flex items-baseline gap-sm">
+<h3 class="font-display-sm text-display-sm text-on-surface">84.2</h3>
+<span class="font-body-sm text-body-sm text-error flex items-center">
+<span class="material-symbols-outlined text-[16px]">trending_down</span> 0.5%
+                        </span>
+</div>
+</div>
+</section>
+<!-- Main Content Area: 2/3 and 1/3 Split -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+<!-- Left Column (Chart Area) -->
+<div class="lg:col-span-2 space-y-xl">
+<div class="bg-surface-container-lowest border border-[#E8E6DC] rounded p-xl shadow-[0_1px_2px_rgba(31,30,29,0.04)] flex flex-col h-full min-h-[400px]">
+<div class="flex justify-between items-center mb-xl border-b border-[#E8E6DC] pb-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Enrollment Trends</h3>
+<select class="bg-surface-container-low border border-secondary-container rounded px-md py-xs font-body-sm text-body-sm text-secondary focus:border-primary-container focus:ring-0">
+<option>Last 30 Days</option>
+<option>Last Quarter</option>
+<option>Year to Date</option>
+</select>
+</div>
+<!-- Pseudo Chart Area -->
+<div class="flex-1 relative flex items-end justify-between px-md pb-xl pt-xxl">
+<!-- Y-Axis Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pb-xl z-0">
+<div class="border-t border-dashed border-secondary-container w-full h-0"></div>
+<div class="border-t border-dashed border-secondary-container w-full h-0"></div>
+<div class="border-t border-dashed border-secondary-container w-full h-0"></div>
+<div class="border-t border-dashed border-secondary-container w-full h-0"></div>
+<div class="border-t border-solid border-secondary-container w-full h-0"></div>
+</div>
+<!-- Chart Content (SVG line representation) -->
+<svg class="absolute inset-0 w-full h-full pb-xl z-10 overflow-visible" preserveAspectRatio="none" viewBox="0 0 100 100"><polyline fill="none" points="0,90 10,85 20,88 30,70 40,65 50,40 60,45 70,25 80,35 90,15 100,10" stroke="#D97757" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class=""></polyline><path d="M0,90 L10,85 L20,88 L30,70 L40,65 L50,40 L60,45 L70,25 L80,35 L90,15 L100,10 L100,100 L0,100 Z" fill="url(#chartGradient)" opacity="0.2" class=""></path><defs class=""><linearGradient id="chartGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#D97757" stop-opacity="1"></stop><stop offset="100%" stop-color="#D97757" stop-opacity="0"></stop></linearGradient></defs><circle cx="30" cy="70" fill="#ffffff" r="1.5" stroke="#D97757" stroke-width="0.5" class=""></circle><circle cx="50" cy="40" fill="#ffffff" r="1.5" stroke="#D97757" stroke-width="0.5" class=""></circle><circle cx="70" cy="25" fill="#ffffff" r="1.5" stroke="#D97757" stroke-width="0.5" class=""></circle><circle cx="90" cy="15" fill="#ffffff" r="1.5" stroke="#D97757" stroke-width="0.5" class=""></circle></svg>
+<!-- X-Axis Labels -->
+<div class="absolute bottom-0 left-0 w-full flex justify-between px-md text-secondary font-label-caps text-[10px]">
+<span class="">Week 1</span>
+<span class="">Week 2</span>
+<span class="">Week 3</span>
+<span class="">Week 4</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (Needs Attention) -->
+<div class="lg:col-span-1 space-y-xl">
+<div class="bg-surface-container-lowest border border-[#E8E6DC] rounded p-xl shadow-[0_1px_2px_rgba(31,30,29,0.04)] h-full">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-lg border-b border-[#E8E6DC] pb-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-container text-[20px]">warning</span>
+                            Needs Attention
+                        </h3>
+<div class="space-y-md">
+<!-- Alert Item -->
+<div class="p-md rounded border border-error-container bg-surface-bright flex gap-md hover:bg-[#F5F4EE] transition-colors cursor-pointer group">
+<div class="mt-xs">
+<span class="material-symbols-outlined text-error text-[18px]">gavel</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium group-hover:text-primary transition-colors">Overdue Course Reviews (12 courses)</p>
+<p class="font-body-sm text-body-sm text-secondary text-xs mt-xs">12 courses pending review for &gt; 5 days.</p>
+</div>
+</div>
+<!-- Alert Item -->
+<div class="p-md rounded border border-secondary-container bg-surface-container-lowest flex gap-md hover:bg-[#F5F4EE] transition-colors cursor-pointer group">
+<div class="mt-xs">
+<span class="material-symbols-outlined text-primary-container text-[18px]">trending_down</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium group-hover:text-primary transition-colors">Low-Completion Cohort: Leadership 101</p>
+<p class="font-body-sm text-body-sm text-secondary text-xs mt-xs">'Leadership 101' Fall batch dropping off.</p>
+</div>
+</div>
+<!-- Alert Item -->
+<div class="p-md rounded border border-secondary-container bg-surface-container-lowest flex gap-md hover:bg-[#F5F4EE] transition-colors cursor-pointer group">
+<div class="mt-xs">
+<span class="material-symbols-outlined text-secondary text-[18px]">person_off</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium group-hover:text-primary transition-colors">Inactive Instructors (3)</p>
+<p class="font-body-sm text-body-sm text-secondary text-xs mt-xs">3 instructors haven't logged in this month.</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-lg py-sm border border-[#E8E6DC] text-secondary font-body-sm text-body-sm rounded hover:bg-[#F5F4EE] transition-colors">View All Alerts</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>
